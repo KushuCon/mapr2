@@ -33,7 +33,7 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
     runtimeCaching: [
       {
-        urlPattern: /^https:\/\/maplatest\.onrender\.com\/api\/memories/,
+        urlPattern: ({ url }) => url.pathname.startsWith("/api/memories"),
         handler: "StaleWhileRevalidate",
         options: {
           cacheName: "memories-cache",

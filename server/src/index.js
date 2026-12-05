@@ -13,7 +13,7 @@ import User from "./models/User.js";
 import Memory from "./models/Memory.js";
 
 const app = express();
-app.set("trust proxy", 1); // trust Render's proxy
+app.set("trust proxy", 2);// trust Render's proxy
 // ─── Security headers ────────────────────────────────────────────────────────
 app.use(helmet());
 
