@@ -47,13 +47,18 @@ const memoriesLimiter = rateLimit({
 });
 
 app.get("/api/shared/:token", async (req, res) => {
-  const { default: Memory } = await import("./models/Memory.js");
-  const { getSignedUrl } = await import("./lib/cloudinary.js");
   try {
+    const { getR2SignedUrl } = await import("./lib/storage.js");
     const memory = await Memory.findOne({ shareToken: req.params.token });
     if (!memory) return res.status(404).json({ message: "Not found" });
     const obj = memory.toObject();
-    if (obj.imagePublicId) obj.imageUrl = getSignedUrl(obj.imagePublicId, obj.imageDeliveryType || "authenticated");
+    if (obj.imagePublicId) obj.imageUrl = await getR2SignedUrl(obj.imagePublicId);
+    if (obj.images?.length) {
+      obj.images = await Promise.all(obj.images.map(async (img) => ({
+        ...img,
+        url: img.publicId ? await getR2SignedUrl(img.publicId) : img.url,
+      })));
+    }
     delete obj.userId; delete obj.shareToken; delete obj.imagePublicId;
     res.json(obj);
   } catch (err) { res.status(500).json({ message: err.message }); }
