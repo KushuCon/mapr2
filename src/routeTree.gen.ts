@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as EthicsRouteImport } from './routes/ethics'
@@ -28,11 +27,6 @@ const VerifyEmailRoute = VerifyEmailRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -78,7 +72,6 @@ export interface FileRoutesByFullPath {
   '/ethics': typeof EthicsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/verify-email': typeof VerifyEmailRoute
   '/shared/$token': typeof SharedTokenRoute
@@ -90,7 +83,6 @@ export interface FileRoutesByTo {
   '/ethics': typeof EthicsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/verify-email': typeof VerifyEmailRoute
   '/shared/$token': typeof SharedTokenRoute
@@ -103,7 +95,6 @@ export interface FileRoutesById {
   '/ethics': typeof EthicsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/verify-email': typeof VerifyEmailRoute
   '/shared/$token': typeof SharedTokenRoute
@@ -117,7 +108,6 @@ export interface FileRouteTypes {
     | '/ethics'
     | '/privacy'
     | '/reset-password'
-    | '/sitemap.xml'
     | '/terms'
     | '/verify-email'
     | '/shared/$token'
@@ -129,7 +119,6 @@ export interface FileRouteTypes {
     | '/ethics'
     | '/privacy'
     | '/reset-password'
-    | '/sitemap.xml'
     | '/terms'
     | '/verify-email'
     | '/shared/$token'
@@ -141,7 +130,6 @@ export interface FileRouteTypes {
     | '/ethics'
     | '/privacy'
     | '/reset-password'
-    | '/sitemap.xml'
     | '/terms'
     | '/verify-email'
     | '/shared/$token'
@@ -154,7 +142,6 @@ export interface RootRouteChildren {
   EthicsRoute: typeof EthicsRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
   SharedTokenRoute: typeof SharedTokenRoute
@@ -174,13 +161,6 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -242,7 +222,6 @@ const rootRouteChildren: RootRouteChildren = {
   EthicsRoute: EthicsRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   VerifyEmailRoute: VerifyEmailRoute,
   SharedTokenRoute: SharedTokenRoute,
